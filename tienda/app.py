@@ -1,5 +1,6 @@
 from flask import Flask, jsonify, session, redirect, request
 import sqlite3
+import os
 
 def obtener_products():
     conn = sqlite3.connect("tienda.db")
@@ -10,7 +11,7 @@ def obtener_products():
     return productos
 
 app = Flask(__name__)
-app.secret_key = "clave-local-tienda"
+app.secret_key = os.environ.get("SECRET_KEY", "dev-only")
 
 @app.route("/")
 def inicio():
