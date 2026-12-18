@@ -1,5 +1,6 @@
 # E-Commerce testing platform
-
+![Python
+tests](https://github.com/ADEZ4006/E-Commerce-testing-platform/actions/workflows/python-tests.yml/badge.svg)
 Flask store with end to end tests in Python (Playwright + Pytest).
 
 ## Tests
