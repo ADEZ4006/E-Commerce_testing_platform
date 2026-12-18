@@ -1,17 +1,3 @@
-name: Python tests
-on: [push]
-jobs:
-  test:
-    runs-on: unbuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: pip install -r requirements.txt
-      - run: playwright install --with-deps chromium
-      - run: python tienda/crear_db.py
-      - run: |
-        python tienda/app.py &
-        for i in $(seq 1 30); do
-        curl -s http://127.0.0.1:5000
+flask
+pytest
+pytest-playwright
